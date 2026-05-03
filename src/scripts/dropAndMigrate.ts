@@ -1,0 +1,25 @@
+import { configDotenv } from "dotenv";
+configDotenv();
+
+import { sequelize } from "../config/database";
+import "../models";
+
+const runMigration = async (): Promise<void> => {
+  try {
+    console.log("Connecting to database...");
+    await sequelize.authenticate();
+    console.log("Connection established.");
+
+    console.log("Dropping & recreating all tables...");
+    await sequelize.sync({ force: true });
+
+    console.log("Migration completed successfully.");
+  } catch (error) {
+    console.error("Migration failed:", error);
+    process.exit(1);
+  } finally {
+    await sequelize.close();
+  }
+};
+
+runMigration();
