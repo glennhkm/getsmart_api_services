@@ -41,7 +41,8 @@
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "clean": "rm -rf dist",
-    "migrate": "tsx src/scripts/migrate.ts"
+    "migrate": "tsx src/scripts/migrate.ts",
+    "seed:admin": "tsx src/scripts/seedAdmin.ts"
   }
 }
   
