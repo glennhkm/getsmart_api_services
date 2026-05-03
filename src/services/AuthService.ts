@@ -112,7 +112,7 @@ class AuthService {
       expiresAt: new Date(Date.now() + MAGIC_LINK_EXPIRY_MS),
     });
 
-    await sendActivationEmail(input.email, token);
+    // await sendActivationEmail(input.email, token);
 
     return {
       user: {
